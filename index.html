@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sua Senha Vazou? | Atitus</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top, #1e293b 0%, #0f172a 60%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section {
+            margin-top: 80px;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .logo-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .logo,
+        .logo-curso {
+            height: 60px;
+            width: auto;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 20px;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .btn-scroll {
+            margin-top: 40px;
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            padding: 16px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-scroll:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+        }
+
+        /* CARDS */
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99,102,241,0.5);
+        }
+
+        .card h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #818cf8;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* TITLES */
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        /* COMO FUNCIONA */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .step {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #6366f1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .step p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* DICAS */
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .tip-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .tip-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* EDUCACIONAL */
+
+        .educacional {
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.2);
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        /* TESTE */
+
+        .teste-container {
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .password-wrapper {
+            position: relative;
+            margin-top: 25px;
+        }
+
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            padding-right: 60px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            font-size: 17px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #6366f1;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .strength-meter {
+            width: 100%;
+            height: 10px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        #strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: 0.3s;
+            border-radius: 999px;
+            background: #ef4444;
+        }
+
+        #strength-text {
+            margin-top: 12px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .btn-verificar {
+            width: 100%;
+            margin-top: 25px;
+            border: none;
+            background: #6366f1;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-verificar:hover {
+            background: #4f46e5;
+        }
+
+        .btn-verificar:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* RESULTADO */
+
+        #resultado-container {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 16px;
+            display: none;
+            line-height: 1.7;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .vazou {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.4);
+            color: #fca5a5;
+        }
+
+        .seguro {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.4);
+            color: #6ee7b7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 90px;
+            text-align: center;
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* ANIMAÇÃO */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 768px) {
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .teste-container {
+                padding: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <header class="hero">
+
+            <div class="logo-group">
+                <img src="assets/logo.png" alt="Logo Atitus" class="logo">
+                <img src="assets/ciencia.png" alt="Logo Curso Ciência" class="logo-curso">
+            </div>
+
+            <h1>
+                Milhões de senhas vazam todos os dias.
+            </h1>
+
+            <p>
+                Descubra se sua senha já apareceu em vazamentos públicos
+                utilizados por hackers e criminosos digitais.
+            </p>
+
+            <a href="#teste-senha" class="btn-scroll">
+                Verificar minha senha ↓
+            </a>
+
+        </header>
+
+        <!-- ESTATÍSTICAS -->
+
+        <section>
+
+            <div class="section-title">
+                <h2>O perigo é real</h2>
+
+                <p>
+                    Vazamentos de dados acontecem constantemente e afetam
+                    milhões de pessoas no mundo inteiro.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+
+                <div class="card">
+                    <h2>24B+</h2>
+                    <p>
+                        credenciais vazadas já foram identificadas em bancos
+                        de dados públicos.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>81%</h2>
+                    <p>
+                        dos ataques digitais envolvem senhas fracas
+                        ou reutilizadas.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>2FA</h2>
+                    <p>
+                        autenticação em duas etapas reduz drasticamente
+                        invasões de contas.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMO FUNCIONA -->
+
+        <section>
+
+            <div class="section-title">
+                <h2>Como funciona?</h2>
+
+                <p>
+                    A verificação acontece utilizando o modelo
+                    seguro k-Anonymity.
+                </p>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">1</div>
+
+                    <p>
+                        Sua senha é transformada em um hash criptografado
+                        diretamente no navegador.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+
+                    <p>
+                        Apenas os 5 primeiros caracteres do hash são enviados
+                        para consulta segura.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+
+                    <p>
+                        A comparação acontece localmente sem expor sua senha real.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DICAS -->
+
+        <section>
+
+            <div class="section-title">
+                <h2>Boas práticas de segurança</h2>
+
+                <p>
+                    Pequenas atitudes ajudam a proteger suas contas
+                    e seus dados pessoais.
+                </p>
+            </div>
+
+            <div class="tips-grid">
+
+                <div class="tip-card">
+                    <h3>🔑 Use senhas únicas</h3>
+
+                    <p>
+                        Nunca reutilize a mesma senha em vários serviços.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>📱 Ative o 2FA</h3>
+
+                    <p>
+                        Utilize autenticação em duas etapas sempre que possível.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>🔄 Atualize senhas antigas</h3>
+
+                    <p>
+                        Troque senhas importantes regularmente.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>⚠️ Evite senhas fracas</h3>
+
+                    <p>
+                        Use letras maiúsculas, números e caracteres especiais.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCACIONAL -->
+
+        <section>
+
+            <div class="educacional">
+                Esta ferramenta possui caráter educacional e utiliza a API pública
+                Have I Been Pwned para consulta segura de senhas comprometidas.
+                Nenhuma senha é armazenada ou enviada integralmente.
+            </div>
+
+        </section>
+
+        <!-- TESTE -->
+
+        <section id="teste-senha">
+
+            <div class="section-title">
+                <h2>Teste agora sua senha</h2>
+
+                <p>
+                    Descubra se ela já apareceu em vazamentos públicos conhecidos.
+                </p>
+            </div>
+
+            <div class="teste-container">
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite uma senha para testar..."
+                    >
+
+                    <button class="toggle-password" id="toggleSenha">
+                        👁
+                    </button>
+
+                </div>
+
+                <div class="strength-meter">
+                    <div id="strength-bar"></div>
+                </div>
+
+                <p id="strength-text">
+                    Digite uma senha para verificar sua força.
+                </p>
+
+                <button
+                    class="btn-verificar"
+                    onclick="verificarSenha()"
+                    id="btn-verificar"
+                >
+                    Verificar Segurança
+                </button>
+
+                <div id="resultado-container"></div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                Projeto acadêmico desenvolvido para a disciplina
+                <strong>Desafio da Profissão</strong> — Atitus Educação
+            </p>
+
+            <p>
+                Desenvolvido por Fernando Rodrigues, Guilherme Lima e Vitor Gomide
+            </p>
+
+            <p>
+                © 2026 — Segurança Digital e Conscientização
+            </p>
+
+        </footer>
+
+    </div>
+
+    <script>
+
+        const inputSenha = document.getElementById('senha');
+        const strengthBar = document.getElementById('strength-bar');
+        const strengthText = document.getElementById('strength-text');
+
+        // MEDIDOR DE FORÇA
+
+        inputSenha.addEventListener('input', () => {
+
+            const senha = inputSenha.value;
+
+            let score = 0;
+
+            if (senha.length >= 8) score++;
+            if (/[A-Z]/.test(senha)) score++;
+            if (/[0-9]/.test(senha)) score++;
+            if (/[^A-Za-z0-9]/.test(senha)) score++;
+
+            const widths = ['0%', '25%', '50%', '75%', '100%'];
+
+            const labels = [
+                'Muito fraca',
+                'Fraca',
+                'Média',
+                'Forte',
+                'Muito forte'
+            ];
+
+            const colors = [
+                '#ef4444',
+                '#f97316',
+                '#eab308',
+                '#22c55e',
+                '#10b981'
+            ];
+
+            strengthBar.style.width = widths[score];
+            strengthBar.style.background = colors[score];
+            strengthText.innerText = labels[score];
+
+        });
+
+        // MOSTRAR SENHA
+
+        document
+            .getElementById('toggleSenha')
+            .addEventListener('click', () => {
+
+                const tipo =
+                    inputSenha.getAttribute('type') === 'password'
+                    ? 'text'
+                    : 'password';
+
+                inputSenha.setAttribute('type', tipo);
+
+            });
+
+        // VERIFICAR SENHA
+
+        async function verificarSenha() {
+
+            const btnVerificar =
+                document.getElementById('btn-verificar');
+
+            const resultadoContainer =
+                document.getElementById('resultado-container');
+
+            const senhaDigitada = inputSenha.value;
+
+            if (!senhaDigitada) {
+
+                mostrarResultado(
+                    'Digite uma senha antes de verificar.',
+                    'vazou'
+                );
+
+                return;
+            }
+
+            btnVerificar.disabled = true;
+            btnVerificar.innerText = "Verificando...";
+
+            resultadoContainer.style.display = 'none';
+
+            try {
+
+                const encoder = new TextEncoder();
+
+                const data = encoder.encode(senhaDigitada);
+
+                const hashBuffer =
+                    await crypto.subtle.digest('SHA-1', data);
+
+                const hashArray =
+                    Array.from(new Uint8Array(hashBuffer));
+
+                const hashHex = hashArray
+                    .map(b => b.toString(16).padStart(2, '0'))
+                    .join('')
+                    .toUpperCase();
+
+                const prefixo = hashHex.substring(0, 5);
+                const sufixo = hashHex.substring(5);
+
+                const url =
+                    `https://api.pwnedpasswords.com/range/${prefixo}`;
+
+                const resposta = await fetch(url);
+
+                if (!resposta.ok)
+                    throw new Error('Erro na API');
+
+                const texto = await resposta.text();
+
+                const linhas = texto.split('\n');
+
+                let vazou = false;
+                let quantidadeVazamentos = 0;
+
+                for (const linha of linhas) {
+
+                    const [hashSufixo, count] =
+                        linha.split(':');
+
+                    if (hashSufixo.trim() === sufixo) {
+
+                        vazou = true;
+
+                        quantidadeVazamentos =
+                            parseInt(count);
+
+                        break;
+                    }
+                }
+
+                if (vazou) {
+
+                    mostrarResultado(
+                        `
+                        🚨 <strong>Cuidado!</strong><br><br>
+
+                        Esta senha apareceu
+                        <strong>
+                        ${quantidadeVazamentos.toLocaleString('pt-BR')}
+                        </strong>
+                        vezes em vazamentos conhecidos.
+
+                        <br><br>
+
+                        Recomendamos trocá-la imediatamente.
+                        `,
+                        'vazou'
+                    );
+
+                } else {
+
+                    mostrarResultado(
+                        `
+                        ✅ <strong>Boa notícia!</strong><br><br>
+
+                        Sua senha não foi encontrada
+                        em vazamentos públicos conhecidos.
+                        `,
+                        'seguro'
+                    );
+                }
+
+            } catch (erro) {
+
+                console.error(erro);
+
+                mostrarResultado(
+                    `
+                    Ocorreu um erro ao consultar
+                    o servidor de segurança.
+                    Tente novamente mais tarde.
+                    `,
+                    'vazou'
+                );
+
+            } finally {
+
+                btnVerificar.disabled = false;
+
+                btnVerificar.innerText =
+                    "Verificar Segurança";
+            }
+        }
+
+        function mostrarResultado(mensagem, classeStatus) {
+
+            const container =
+                document.getElementById('resultado-container');
+
+            container.innerHTML = mensagem;
+
+            container.className = '';
+
+            container.classList.add(classeStatus);
+
+            container.style.display = 'block';
+        }
+
+        // ENTER
+
+        inputSenha.addEventListener('keypress', function (e) {
+
+            if (e.key === 'Enter') {
+                verificarSenha();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
